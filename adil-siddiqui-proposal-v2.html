@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Performance Marketing Proposal — Adil Siddiqui</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Jost:wght@300;400;500;600&family=Jost:ital@1&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:    #0D1F3C;
+  --navy-2:  #162848;
+  --red:     #C13025;
+  --red-dim: #8B1F16;
+  --gold:    #B8965A;
+  --gold-lt: #D4AE72;
+  --paper:   #F6F3EE;
+  --paper-2: #EDE9E1;
+  --paper-3: #E3DDD4;
+  --ink:     #1A1A22;
+  --body:    #4A4A58;
+  --muted:   #8A8A9A;
+  --white:   #FFFFFF;
+  --border:  rgba(13,31,60,0.10);
+  --border-strong: rgba(13,31,60,0.18);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--paper);
+  color: var(--body);
+  font-family: 'Jost', sans-serif;
+  font-size: 15px;
+  line-height: 1.75;
+  overflow-x: hidden;
+}
+
+/* ── UTILITY ── */
+.container { max-width: 940px; margin: 0 auto; padding: 0 36px; }
+.divider { width: 40px; height: 2px; background: var(--red); margin: 18px 0; }
+.divider--gold { background: var(--gold); }
+.label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.20em;
+  text-transform: uppercase;
+  color: var(--red);
+  display: block;
+  margin-bottom: 10px;
+}
+.label--gold { color: var(--gold); }
+.label--navy { color: var(--navy); }
+.serif { font-family: 'Gilda Display', serif; }
+
+/* ── NOISE PAPER TEXTURE ── */
+body::after {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 9999; opacity: 1;
+}
+
+/* ═══════ COVER ═══════ */
+.cover {
+  min-height: 100vh;
+  background: var(--navy);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  position: relative;
+  overflow: hidden;
+}
+
+.cover__pattern {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+}
+
+.cover__pattern::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 80% 70% at 80% 50%, rgba(193,48,37,0.12), transparent 65%),
+              radial-gradient(ellipse 50% 50% at 10% 80%, rgba(184,150,90,0.07), transparent 50%);
+}
+
+.cover__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 40px 48px;
+  position: relative; z-index: 2;
+}
+
+.cover__agency {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+}
+
+.cover__badge {
+  background: var(--red);
+  color: white;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+}
+
+.cover__main {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 48px;
+  position: relative; z-index: 2;
+}
+
+.cover__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+.cover__tag span {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold-lt);
+}
+.cover__tag::before {
+  content: '';
+  display: block;
+  width: 20px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.cover h1 {
+  font-family: 'Gilda Display', serif;
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  color: #F6F3EE;
+  line-height: 1.0;
+  letter-spacing: -0.01em;
+  max-width: 680px;
+  margin-bottom: 28px;
+}
+
+.cover h1 em {
+  font-style: italic;
+  color: var(--gold-lt);
+}
+
+.cover__desc {
+  font-size: 0.95rem;
+  color: rgba(255,255,255,0.45);
+  max-width: 460px;
+  line-height: 1.8;
+  margin-bottom: 48px;
+}
+
+.cover__pills {
+  display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 40px;
+}
+.pill {
+  border: 1px solid rgba(255,255,255,0.12);
+  padding: 5px 14px;
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.5);
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 0.08em;
+}
+
+.cover__stats {
+  display: flex; gap: 0;
+  border-top: 1px solid rgba(255,255,255,0.07);
+  padding-top: 32px;
+}
+
+.cover__stat {
+  padding: 0 40px 0 0;
+  margin-right: 40px;
+  border-right: 1px solid rgba(255,255,255,0.07);
+}
+.cover__stat:last-child { border-right: none; }
+.cover__stat .val {
+  font-family: 'Gilda Display', serif;
+  font-size: 2.2rem;
+  color: white;
+  line-height: 1;
+}
+.cover__stat .key {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.3);
+  margin-top: 4px;
+}
+
+.cover__bottom {
+  padding: 28px 48px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative; z-index: 2;
+}
+.cover__bottom-left {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  color: rgba(255,255,255,0.25);
+}
+.cover__validity {
+  background: rgba(184,150,90,0.15);
+  border: 1px solid rgba(184,150,90,0.3);
+  padding: 5px 14px;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-lt);
+}
+
+/* ═══════ SECTIONS ═══════ */
+section { padding: 72px 0; border-bottom: 1px solid var(--border); }
+section:last-of-type { border-bottom: none; }
+
+.s-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 56px;
+  margin-bottom: 52px;
+}
+
+.s-num {
+  font-family: 'Gilda Display', serif;
+  font-size: 4rem;
+  color: var(--paper-3);
+  line-height: 1;
+  flex-shrink: 0;
+  margin-top: -8px;
+  user-select: none;
+}
+
+.s-head__text h2 {
+  font-family: 'Gilda Display', serif;
+  font-size: clamp(1.7rem, 3.5vw, 2.5rem);
+  color: var(--navy);
+  line-height: 1.15;
+  margin-bottom: 12px;
+}
+
+.s-head__text p {
+  font-size: 0.9rem;
+  color: var(--muted);
+  max-width: 480px;
+  line-height: 1.8;
+}
+
+/* ═══════ CARDS ═══════ */
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  padding: 28px 32px;
+  position: relative;
+}
+
+.card--navy {
+  background: var(--navy);
+  border-color: transparent;
+}
+
+.card--red-stripe::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--red);
+}
+
+.card--gold-stripe::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--gold);
+}
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+
+/* ═══════ FOUNDATION PHASE ═══════ */
+.timeline {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 0 24px;
+}
+
+.tl-dot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tl-dot__circle {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--navy);
+  border: 2px solid var(--navy);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  color: white;
+}
+
+.tl-dot__line {
+  width: 1px;
+  background: var(--border-strong);
+  flex: 1;
+  margin: 6px 0;
+  min-height: 40px;
+}
+
+.tl-item {
+  padding-bottom: 40px;
+}
+
+.tl-item:last-child { padding-bottom: 0; }
+
+.tl-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 4px;
+}
+
+.tl-title {
+  font-family: 'Gilda Display', serif;
+  font-size: 1.3rem;
+  color: var(--navy);
+  margin-bottom: 12px;
+}
+
+.tl-body {
+  font-size: 0.87rem;
+  color: var(--body);
+  line-height: 1.75;
+}
+
+/* ═══════ INVENTORY CAMPAIGN CARDS ═══════ */
+.inv-card {
+  border: 1px solid var(--border-strong);
+  background: var(--white);
+  overflow: hidden;
+}
+
+.inv-card__head {
+  padding: 20px 24px;
+  background: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.inv-card__head.--comm {
+  background: #1A1230;
+}
+
+.inv-card__title {
+  font-family: 'Gilda Display', serif;
+  font-size: 1.2rem;
+  color: white;
+}
+
+.inv-card__type {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border: 1px solid rgba(255,255,255,0.2);
+  color: rgba(255,255,255,0.6);
+}
+
+.inv-card__body { padding: 24px; }
+
+.platform-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+.plat {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--paper-2);
+  border: 1px solid var(--border);
+  padding: 4px 10px;
+  font-size: 0.74rem;
+  color: var(--navy);
+  font-weight: 500;
+}
+.plat .dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.dot--fb { background: #1877F2; }
+.dot--ig { background: #E1306C; }
+.dot--tt { background: #010101; outline: 1px solid #aaa; outline-offset: -1px; border-radius: 50%; }
+
+.tag-list { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+.tag {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  padding: 3px 9px;
+  font-size: 0.73rem;
+  color: var(--body);
+}
+
+/* ═══════ DELIVERABLES TABLE ═══════ */
+.dtable { width: 100%; border-collapse: collapse; }
+.dtable thead tr { background: var(--navy); }
+.dtable th {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.6);
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 400;
+}
+.dtable td {
+  padding: 13px 16px;
+  font-size: 0.86rem;
+  color: var(--body);
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+.dtable tr:last-child td { border-bottom: none; }
+.dtable tr:hover td { background: var(--paper); }
+.dtable td:first-child { color: var(--navy); font-weight: 600; }
+.dtable td:nth-child(2) { color: var(--body); }
+
+.chip {
+  display: inline-block;
+  padding: 2px 8px;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.chip--red { background: rgba(193,48,37,0.08); color: var(--red); border: 1px solid rgba(193,48,37,0.15); }
+.chip--gold { background: rgba(184,150,90,0.1); color: #9A7438; border: 1px solid rgba(184,150,90,0.2); }
+.chip--navy { background: rgba(13,31,60,0.06); color: var(--navy); border: 1px solid rgba(13,31,60,0.12); }
+
+/* ═══════ LANDING PAGES ═══════ */
+.lp-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  padding: 28px;
+  position: relative;
+  overflow: hidden;
+}
+
+.lp-card__icon {
+  font-size: 1.5rem;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.lp-card h4 {
+  font-family: 'Gilda Display', serif;
+  font-size: 1.1rem;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.lp-card p { font-size: 0.84rem; color: var(--body); line-height: 1.7; }
+
+/* ═══════ KPI ═══════ */
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  border: 1px solid var(--border-strong);
+  background: var(--white);
+}
+
+.kpi-cell {
+  padding: 28px 24px;
+  border-right: 1px solid var(--border);
+  text-align: center;
+}
+.kpi-cell:last-child { border-right: none; }
+
+.kpi-val {
+  font-family: 'Gilda Display', serif;
+  font-size: 2.2rem;
+  color: var(--navy);
+  line-height: 1;
+}
+
+.kpi-val span {
+  font-size: 1rem;
+  color: var(--muted);
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+}
+
+.kpi-key {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+.kpi-note { font-size: 0.72rem; color: var(--muted); margin-top: 4px; }
+
+/* ═══════ PRICING ═══════ */
+.price-block {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0;
+  border: 1px solid var(--border-strong);
+  overflow: hidden;
+}
+
+.pc {
+  padding: 36px 32px;
+  border-right: 1px solid var(--border);
+  position: relative;
+  background: var(--white);
+}
+
+.pc:last-child { border-right: none; }
+
+.pc--featured {
+  background: var(--navy);
+}
+
+.pc--featured::after {
+  content: 'RECOMMENDED';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  text-align: center;
+  background: var(--red);
+  color: white;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.52rem;
+  letter-spacing: 0.18em;
+  padding: 5px 0;
+}
+
+.pc--featured { padding-top: 46px; }
+
+.pc__tier {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+  display: block;
+}
+.pc--featured .pc__tier { color: rgba(255,255,255,0.4); }
+
+.pc__name {
+  font-family: 'Gilda Display', serif;
+  font-size: 1.4rem;
+  color: var(--navy);
+  margin-bottom: 20px;
+}
+.pc--featured .pc__name { color: white; }
+
+.pc__price {
+  font-family: 'Gilda Display', serif;
+  font-size: 2.8rem;
+  color: var(--navy);
+  line-height: 1;
+}
+.pc--featured .pc__price { color: white; }
+
+.pc__price sup {
+  font-size: 1rem;
+  vertical-align: super;
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  color: var(--gold);
+}
+
+.pc__price sub {
+  font-size: 0.9rem;
+  color: var(--muted);
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  vertical-align: baseline;
+}
+.pc--featured .pc__price sub { color: rgba(255,255,255,0.4); }
+
+.pc__adspend {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: 8px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+.pc--featured .pc__adspend { color: rgba(255,255,255,0.3); border-color: rgba(255,255,255,0.1); }
+
+.pc__list { list-style: none; margin-top: 20px; }
+.pc__list li {
+  font-size: 0.84rem;
+  color: var(--body);
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.pc--featured .pc__list li { color: rgba(255,255,255,0.65); border-color: rgba(255,255,255,0.08); }
+.pc__list li:last-child { border-bottom: none; }
+.pc__list li::before { content: '—'; color: var(--red); flex-shrink: 0; font-size: 0.75rem; margin-top: 2px; }
+.pc--featured .pc__list li::before { color: var(--gold-lt); }
+
+.pc__list li.na { opacity: 0.28; }
+.pc__list li.na::before { content: '×'; color: var(--muted); }
+
+/* ═══════ SETUP & TERMS ═══════ */
+.setup-bar {
+  background: var(--navy);
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0;
+  margin-top: 16px;
+}
+
+.setup-cell {
+  padding: 24px 28px;
+  border-right: 1px solid rgba(255,255,255,0.07);
+  text-align: center;
+}
+.setup-cell:last-child { border-right: none; }
+.setup-cell .sv {
+  font-family: 'Gilda Display', serif;
+  font-size: 1.8rem;
+  color: var(--gold-lt);
+}
+.setup-cell .sk {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.3);
+  margin-top: 4px;
+}
+
+.tc-item {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 14px;
+}
+.tc-item:last-child { border-bottom: none; }
+.tc-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.62rem;
+  color: var(--red);
+  margin-top: 2px;
+}
+.tc-text strong {
+  display: block;
+  font-size: 0.86rem;
+  color: var(--navy);
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+.tc-text p { font-size: 0.82rem; color: var(--body); line-height: 1.65; }
+
+/* ═══════ SIGNATURE ═══════ */
+.sig-grid {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  gap: 0;
+  border: 1px solid var(--border-strong);
+  background: var(--white);
+}
+.sig-col { padding: 40px 36px; }
+.sig-divider-v { background: var(--border); }
+.sig-line-el { width: 160px; height: 1px; background: var(--border-strong); margin: 28px 0 8px; }
+.sig-by { font-size: 0.78rem; color: var(--muted); }
+
+.cta-bar {
+  background: var(--red);
+  padding: 40px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.cta-bar h3 {
+  font-family: 'Gilda Display', serif;
+  font-size: 1.8rem;
+  color: white;
+}
+
+.cta-bar p { font-size: 0.85rem; color: rgba(255,255,255,0.65); margin-top: 4px; }
+
+.cta-contact {
+  text-align: right;
+  flex-shrink: 0;
+}
+.cta-contact .email {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 4px;
+}
+.cta-contact .name {
+  font-family: 'Gilda Display', serif;
+  font-size: 1.3rem;
+  color: white;
+}
+
+/* ═══════ FOOTER ═══════ */
+footer {
+  background: var(--navy);
+  padding: 32px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+footer .fl {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  color: rgba(255,255,255,0.25);
+  text-transform: uppercase;
+}
+footer .fm {
+  font-family: 'Gilda Display', serif;
+  font-size: 1.1rem;
+  color: rgba(255,255,255,0.5);
+}
+
+/* ═══════ ENTRY ANIMATIONS ═══════ */
+.fade { opacity: 0; transform: translateY(16px); animation: up 0.6s ease forwards; }
+.fade:nth-child(2) { animation-delay: 0.1s; }
+.fade:nth-child(3) { animation-delay: 0.2s; }
+.fade:nth-child(4) { animation-delay: 0.3s; }
+.fade:nth-child(5) { animation-delay: 0.4s; }
+@keyframes up { to { opacity:1; transform:translateY(0); } }
+
+/* ═══════ RESPONSIVE ═══════ */
+@media (max-width: 768px) {
+  .container { padding: 0 20px; }
+  .cover__main, .cover__top, .cover__bottom { padding-left: 24px; padding-right: 24px; }
+  .cover__stats { flex-wrap: wrap; gap: 20px; }
+  .cover__stat { border-right: none; margin-right: 0; }
+  .grid-2, .grid-3, .price-block { grid-template-columns: 1fr; }
+  .pc { border-right: none; border-bottom: 1px solid var(--border); }
+  .kpi-row { grid-template-columns: 1fr 1fr; }
+  .kpi-cell { border-bottom: 1px solid var(--border); }
+  .s-head { flex-direction: column; gap: 12px; }
+  .s-num { font-size: 2.5rem; }
+  .sig-grid { grid-template-columns: 1fr; }
+  .sig-divider-v { height: 1px; width: auto; }
+  .setup-bar { grid-template-columns: 1fr; }
+  .setup-cell { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.07); }
+  .cta-bar { flex-direction: column; text-align: left; }
+  .cta-contact { text-align: left; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ COVER ═══════════════ -->
+<div class="cover">
+  <div class="cover__pattern"></div>
+
+  <div class="cover__top fade">
+    <span class="cover__agency">Metageeks Technologies · Performance Marketing</span>
+    <span class="cover__badge">Confidential</span>
+  </div>
+
+  <div class="cover__main">
+    <div class="cover__tag fade"><span>Real Estate Lead Generation</span></div>
+    <h1 class="fade">Paid Social<br><em>Lead Engine</em><br>for Adil Siddiqui</h1>
+    <p class="cover__desc fade">
+      A 90-day performance marketing engagement across Meta, Facebook, Instagram &amp; TikTok — purpose-built for Residential &amp; Commercial inventory in Brampton &amp; Greater Toronto Area.
+    </p>
+    <div class="cover__pills fade">
+      <span class="pill">Facebook Ads</span>
+      <span class="pill">Instagram Ads</span>
+      <span class="pill">TikTok Ads</span>
+      <span class="pill">Meta Lead Forms</span>
+      <span class="pill">Landing Pages</span>
+    </div>
+    <div class="cover__stats fade">
+      <div class="cover__stat">
+        <div class="val">90</div>
+        <div class="key">Day Commitment</div>
+      </div>
+      <div class="cover__stat">
+        <div class="val">4–5</div>
+        <div class="key">Day Go-Live</div>
+      </div>
+      <div class="cover__stat">
+        <div class="val">2</div>
+        <div class="key">Inventory Types</div>
+      </div>
+      <div class="cover__stat">
+        <div class="val">$886K</div>
+        <div class="key">Brampton Avg. Price</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cover__bottom">
+    <div class="cover__bottom-left">
+      Prepared for: Adil Siddiqui · Save Max Real Estate Inc. · Brampton, ON · May 2026
+    </div>
+    <div class="cover__validity">Valid for 7 Days</div>
+  </div>
+</div>
+
+<!-- ═══════════════ 01 — CONTEXT ═══════════════ -->
+<section>
+  <div class="container">
+    <div class="s-head">
+      <div class="s-num">01</div>
+      <div class="s-head__text">
+        <span class="label">Situation & Opportunity</span>
+        <h2>Why This Campaign,<br><em>Why Now</em></h2>
+        <p>Brampton is in a buyer's market with high inventory and improving affordability — the ideal environment for an agent with Adil's active social presence to dominate lead generation while competitors sit on the sidelines.</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card card--red-stripe">
+        <span class="label">The Market Signal</span>
+        <h3 class="serif" style="font-size:1.25rem;color:var(--navy);margin-bottom:10px">Brampton 2026: Buyers Are Ready</h3>
+        <p style="font-size:0.86rem">Average home prices ~$886K. Rate cuts improving mortgage affordability. First-time buyers actively looking at townhomes ($600K–$700K). Investors re-entering. <strong style="color:var(--navy)">This is the right moment to capture demand before the market tightens.</strong></p>
+        <div class="divider" style="margin-top:16px"></div>
+        <p style="font-size:0.82rem;color:var(--muted)">South Asian diaspora represents ~40% of Brampton's population — a culturally aligned agent running targeted paid social has a structural advantage every competitor without that positioning simply cannot replicate.</p>
+      </div>
+      <div class="card card--gold-stripe">
+        <span class="label label--gold">Your Starting Position</span>
+        <h3 class="serif" style="font-size:1.25rem;color:var(--navy);margin-bottom:10px">Existing Presence + Inventory = Launchpad</h3>
+        <p style="font-size:0.86rem">Adil already has active Facebook, Instagram &amp; TikTok profiles and prior ad account history. That means <strong style="color:var(--navy)">we're not starting from zero</strong> — we audit, fix, optimize, and launch in 4–5 days. Combined with live residential and commercial inventory, this campaign can generate leads from Week 1.</p>
+        <div class="divider divider--gold" style="margin-top:16px"></div>
+        <p style="font-size:0.82rem;color:var(--muted)">Detailed channel strategy, audience architecture, creative direction, and optimisation playbooks will be shared upon engagement confirmation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ 02 — FOUNDATION ═══════════════ -->
+<section>
+  <div class="container">
+    <div class="s-head">
+      <div class="s-num">02</div>
+      <div class="s-head__text">
+        <span class="label">Phase Zero</span>
+        <h2>Foundation &amp; Launch<br><em>in 4–5 Days</em></h2>
+        <p>Fast launch without shortcuts. Existing accounts get audited and optimised. Where needed, new accounts are set up clean. Campaigns go live with tested creative.</p>
+      </div>
+    </div>
+
+    <div class="timeline">
+
+      <!-- Step 1 -->
+      <div class="tl-dot">
+        <div class="tl-dot__circle">D1</div>
+        <div class="tl-dot__line"></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-label">Day 1 — Audit</div>
+        <div class="tl-title">Account Audit &amp; Health Check</div>
+        <div class="tl-body">
+          Full audit of existing Meta Business Manager, Facebook Page, Instagram Business account, and TikTok Ads Manager. We assess pixel setup, CAPI status, audience quality, historical campaign performance, and billing health. Any account with compliance flags or policy issues is flagged for remediation or fresh account creation in parallel.
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="tl-dot">
+        <div class="tl-dot__circle">D2</div>
+        <div class="tl-dot__line"></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-label">Day 2 — Setup</div>
+        <div class="tl-title">Account Optimization &amp; New Account Setup (if Required)</div>
+        <div class="tl-body">
+          Optimize existing accounts: fix pixel events, verify CAPI, clean up historical audiences, restructure campaigns. If existing accounts have recurring issues or bans, a fresh compliant Meta Ads account and/or TikTok Business account is created alongside — ensuring zero downtime on launch. Custom audiences, lookalike seeds, and geo-targeting zones are configured.
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="tl-dot">
+        <div class="tl-dot__circle">D3</div>
+        <div class="tl-dot__line"></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-label">Day 3 — Creative</div>
+        <div class="tl-title">Creative Production &amp; Copy Writing</div>
+        <div class="tl-body">
+          Initial ad creatives, headlines, body copy, and lead form questions produced and submitted for client approval. Separate creative sets for residential and commercial inventory. Client approves within 24 hours to maintain go-live timeline.
+        </div>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="tl-dot">
+        <div class="tl-dot__circle">D4</div>
+        <div class="tl-dot__line"></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-label">Day 4–5 — Live</div>
+        <div class="tl-title">Campaign Go-Live</div>
+        <div class="tl-body">
+          Campaigns launched across approved platforms. Lead forms activated. Landing pages (if in scope) deployed and linked. TikTok Spark Ads enabled from best-performing organic content. First performance data begins flowing within 24–48 hours of launch.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ 03 — INVENTORY CAMPAIGNS ═══════════════ -->
+<section>
+  <div class="container">
+    <div class="s-head">
+      <div class="s-num">03</div>
+      <div class="s-head__text">
+        <span class="label">Campaign Architecture</span>
+        <h2>Two Inventory Tracks,<br><em>Purpose-Built Campaigns</em></h2>
+        <p>Residential and commercial buyers are completely different audiences with different motivations, decision timelines, and platforms. Each gets its own campaign structure, creative, and targeting.</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="inv-card">
+        <div class="inv-card__head">
+          <span class="inv-card__title">Residential</span>
+          <span class="inv-card__type">Homes · Townhomes · Condos</span>
+        </div>
+        <div class="inv-card__body">
+          <p style="font-size:0.86rem;margin-bottom:14px">Targeting owner-occupiers and first-time buyers. Emotional, lifestyle-led creative. Heavy on visual storytelling — neighbourhood feel, family aspirations, "what your money buys" content.</p>
+
+          <span class="label label--navy" style="margin-bottom:6px">Target Audiences</span>
+          <div class="tag-list">
+            <span class="tag">First-Time Buyers</span>
+            <span class="tag">South Asian Families</span>
+            <span class="tag">GTA Renters</span>
+            <span class="tag">Newcomers to Canada</span>
+            <span class="tag">Move-Up Buyers</span>
+          </div>
+
+          <div class="platform-row" style="margin-top:16px">
+            <span class="plat"><span class="dot dot--fb"></span> Facebook</span>
+            <span class="plat"><span class="dot dot--ig"></span> Instagram</span>
+            <span class="plat"><span class="dot dot--tt"></span> TikTok</span>
+          </div>
+
+          <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border)">
+            <span class="label label--navy" style="margin-bottom:4px">Lead Objective</span>
+            <p style="font-size:0.82rem">Book a free home-buying consultation with Adil. Qualify by budget range and purchase timeline via in-form questions.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="inv-card">
+        <div class="inv-card__head --comm">
+          <span class="inv-card__title">Commercial</span>
+          <span class="inv-card__type">Offices · Retail · Industrial</span>
+        </div>
+        <div class="inv-card__body">
+          <p style="font-size:0.86rem;margin-bottom:14px">Targeting business owners, investors, and corporate decision-makers. ROI-led messaging. Data-forward creative — cap rate, yield, location advantage, growth corridor positioning.</p>
+
+          <span class="label label--navy" style="margin-bottom:6px">Target Audiences</span>
+          <div class="tag-list">
+            <span class="tag">Business Owners</span>
+            <span class="tag">Real Estate Investors</span>
+            <span class="tag">Corporate Tenants</span>
+            <span class="tag">South Asian Entrepreneurs</span>
+            <span class="tag">Portfolio Builders</span>
+          </div>
+
+          <div class="platform-row" style="margin-top:16px">
+            <span class="plat"><span class="dot dot--fb"></span> Facebook</span>
+            <span class="plat"><span class="dot dot--ig"></span> Instagram</span>
+          </div>
+
+          <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border)">
+            <span class="label label--navy" style="margin-bottom:4px">Lead Objective</span>
+            <p style="font-size:0.82rem">Qualify serious buyers and tenants by business type, budget, and timeframe. Higher CPL acceptable — commercial transactions justify longer sales cycles.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card card--navy" style="margin-top:16px;padding:24px 32px">
+      <div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap">
+        <div style="flex:1;min-width:200px">
+          <span class="label" style="color:rgba(255,255,255,0.4)">Shared Infrastructure</span>
+          <p style="font-size:0.86rem;color:rgba(255,255,255,0.55)">Both campaign tracks share the same pixel, retargeting infrastructure, and reporting dashboard — but are kept in entirely separate ad sets so performance data never bleeds between the two inventory types.</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;flex-shrink:0">
+          <span class="chip chip--gold">Separate Creative per track</span>
+          <span class="chip chip--gold">Separate Audiences per track</span>
+          <span class="chip chip--gold">Unified Reporting Dashboard</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ 04 — LANDING PAGES ═══════════════ -->
+<section>
+  <div class="container">
+    <div class="s-head">
+      <div class="s-num">04</div>
+      <div class="s-head__text">
+        <span class="label">Conversion Infrastructure</span>
+        <h2>Micro-Sites &amp;<br><em>Landing Pages</em></h2>
+        <p>For real estate leads, a dedicated landing page consistently outperforms sending traffic to a homepage. We recommend purpose-built pages for each campaign track — here's why and how.</p>
+      </div>
+    </div>
+
+    <div class="card card--red-stripe" style="margin-bottom:20px;padding:28px 32px">
+      <span class="label">Why Landing Pages Over Facebook Lead Forms Alone</span>
+      <div class="grid-2" style="margin-top:8px;gap:24px">
+        <div>
+          <p style="font-size:0.86rem">Meta Lead Forms are fast to deploy and keep users in-platform — they convert well for volume. But <strong style="color:var(--navy)">standalone landing pages build significantly more trust</strong> for high-value real estate decisions. A buyer considering a $700K home wants to see Adil's credentials, testimonials, active listings, and a professional presence — not just a form. Landing pages also allow full pixel tracking, Google Analytics, and retargeting beyond Meta.</p>
+        </div>
+        <div>
+          <p style="font-size:0.86rem"><strong style="color:var(--navy)">Our recommendation:</strong> Run both in parallel and let data decide. Meta Instant Forms for top-of-funnel volume. Landing pages for warmer retargeting audiences and commercial leads where trust matters more. Split-test conversion rates after 30 days and allocate budget accordingly.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="lp-card">
+        <span class="lp-card__icon">🏠</span>
+        <h4>Residential Micro-Site</h4>
+        <p>A focused single-page site for home buyers. Agent bio, active residential listings, buyer testimonials, and a clear "Book a Free Consultation" CTA with calendar booking. Mobile-first. Loads in under 2 seconds.</p>
+        <div style="margin-top:14px">
+          <span class="chip chip--navy">investwithadil.ca/homes</span>
+        </div>
+      </div>
+      <div class="lp-card card--red-stripe">
+        <span class="lp-card__icon">🏢</span>
+        <h4>Commercial Landing Page</h4>
+        <p>ROI-led page targeting investors and business owners. Highlights commercial inventory, cap rates, location data, and Adil's commercial track record. Lead form with qualifying questions specific to commercial intent.</p>
+        <div style="margin-top:14px">
+          <span class="chip chip--red">investwithadil.ca/commercial</span>
+        </div>
+      </div>
+      <div class="lp-card">
+        <span class="lp-card__icon">📋</span>
+        <h4>Lead Magnet Page</h4>
+        <p>"2026 Brampton Buyer's Guide" — a free download in exchange for name, email, and phone. Builds a warm lead database for long-term nurturing. Works especially well for newcomers still in the research phase.</p>
+        <div style="margin-top:14px">
+          <span class="chip chip--gold">investwithadil.ca/guide</span>
+        </div>
+      </div>
+    </div>
+
+    <p style="font-size:0.78rem;color:var(--muted);margin-top:16px;padding:12px 16px;background:var(--paper-2);border-left:2px solid var(--border-strong)">
+      Landing page development is available as an add-on service. Scope and cost will be confirmed at engagement. Domains and hosting are client's responsibility. All pages are built for speed, SEO-readiness, and Meta/TikTok pixel compatibility.
+    </p>
+  </div>
+</section>
+
+<!-- ═══════════════ 05 — 90-DAY DELIVERABLES ═══════════════ -->
+<section>
+  <div class="container">
+    <div class="s-head">
+      <div class="s-num">05</div>
+      <div class="s-head__text">
+        <span class="label">What You Get</span>
+        <h2>90-Day<br><em>Deliverables</em></h2>
+        <p>Concrete outputs across the full engagement period. No vague promises — this is exactly what gets delivered, when.</p>
+      </div>
+    </div>
+
+    <div class="card" style="padding:0;overflow:auto">
+      <table class="dtable">
+        <thead>
+          <tr>
+            <th style="width:22%">Deliverable</th>
+            <th style="width:30%">Description</th>
+            <th style="width:16%">Timing</th>
+            <th style="width:14%">Campaign</th>
+            <th style="width:18%">Type</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Account Audit Report</td>
+            <td>Full audit of existing ad accounts with issues flagged and recommendations</td>
+            <td>Day 1</td>
+            <td><span class="chip chip--navy">Both</span></td>
+            <td><span class="chip chip--red">Foundation</span></td>
+          </tr>
+          <tr>
+            <td>New Ad Account Setup</td>
+            <td>Meta &amp; TikTok account creation if existing accounts need replacement or parallel setup</td>
+            <td>Day 1–2</td>
+            <td><span class="chip chip--navy">Both</span></td>
+            <td><span class="chip chip--red">Foundation</span></td>
+          </tr>
+          <tr>
+            <td>Pixel &amp; Tracking Setup</td>
+            <td>Meta Pixel, CAPI, TikTok Pixel — verified, tested, firing correctly</td>
+            <td>Day 2</td>
+            <td><span class="chip chip--navy">Both</span></td>
+            <td><span class="chip chip--red">Foundation</span></td>
+          </tr>
+          <tr>
+            <td>Ad Creative — Batch 1</td>
+            <td>Initial static and video ad creatives for residential and commercial, platform-specific formats</td>
+            <td>Day 3–4</td>
+            <td><span class="chip chip--navy">Both</span></td>
+            <td><span class="chip chip--gold">Creative</span></td>
+          </tr>
+          <tr>
+            <td>Campaign Launch</td>
+            <td>All approved campaigns live across Meta and TikTok with A/B structures in place</td>
+            <td>Day 4–5</td>
+            <td><span class="chip chip--navy">Both</span></td>
+            <td><span class="chip chip--red">Launch</span></td>
+          </tr>
+          <tr>
+            <td>Meta Lead Forms</td>
+            <td>In-platform lead forms per inventory type — tested and integrated with notification system</td>
+            <td>Week 1</td>
+            <td><span class="chip chip--navy">Both</span></td>
+            <td><span class="chip chip--red">Foundation</span></td>
+          </tr>
+          <tr>
+            <td>Landing Pages (if scoped)</td>
+            <td>Residential micro-site, commercial landing page, and/or lead magnet page — deployed and linked to campaigns</td>
+            <td>Week 1–2</td>
+            <td><span class="chip chip--navy">Both</span></td>
+            <td><span class="chip chip--gold">Creative</span></td>
+          </tr>
+          <tr>
+            <td>Ad Creative — Batch 2</td>
+            <td>Refreshed creative set based on performance data from Month 1</td>
+            <td>Day 30–35</td>
+            <td><span class="chip chip--navy">Both</span></td>
+            <td><span class="chip chip--gold">Creative</span></td>
+          </tr>
+          <tr>
+            <td>Month 1 Performance Report</td>
+            <td>Full metrics: Leads, CPL, CTR, Spend, Audience growth. Review call included.</td>
+            <td>Day 30</td>
+            <td><span class="chip chip--navy">Both</span></td>
+            <td><span class="chip chip--navy">Reporting</span></td>
+          </tr>
+          <tr>
+            <td>Audience Expansion</td>
+            <td>Lookalike audiences built from Month 1 lead data. Retargeting sequences activated.</td>
+            <td>Month 2</td>
+            <td><span class="chip chip--navy">Both</span></td>
+            <td><span class="chip chip--navy">Optimisation</span></td>
+          </tr>
+          <tr>
+            <td>Ad Creative — Batch 3</td>
+            <td>Month 2 refresh — social proof, testimonials, seasonal/market-driven creative</td>
+            <td>Day 60–65</td>
+            <td><span class="chip chip--navy">Both</span></td>
+            <td><span class="chip chip--gold">Creative</span></td>
+          </tr>
+          <tr>
+            <td>Month 2 Performance Report</td>
+            <td>Cumulative performance trends, CPL trajectory, lead quality assessment</td>
+            <td>Day 60</td>
+            <td><span class="chip chip--navy">Both</span></td>
+            <td><span class="chip chip--navy">Reporting</span></td>
+          </tr>
+          <tr>
+            <td>Full Retargeting Funnel</td>
+            <td>Complete awareness → consideration → conversion funnel live with segmented audiences</td>
+            <td>Month 3</td>
+            <td><span class="chip chip--navy">Both</span></td>
+            <td><span class="chip chip--navy">Optimisation</span></td>
+          </tr>
+          <tr>
+            <td>90-Day Final Report</td>
+            <td>Comprehensive performance analysis, CPL benchmarks, lead volume summary, ROI estimate, and Month 4+ recommendations</td>
+            <td>Day 90</td>
+            <td><span class="chip chip--navy">Both</span></td>
+            <td><span class="chip chip--navy">Reporting</span></td>
+          </tr>
+          <tr>
+            <td>Audience &amp; Creative Library</td>
+            <td>All produced creative assets and saved audience configurations — delivered to client on exit</td>
+            <td>Day 90</td>
+            <td><span class="chip chip--navy">Both</span></td>
+            <td><span class="chip chip--navy">Handover</span></td>
+          </tr>
+          <tr>
+            <td>Renewal Proposal</td>
+            <td>Budget and strategy recommendations for the next 90-day cycle with scaling projections</td>
+            <td>Day 85</td>
+            <td><span class="chip chip--navy">Both</span></td>
+            <td><span class="chip chip--navy">Planning</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="kpi-row" style="margin-top:20px">
+      <div class="kpi-cell">
+        <div class="kpi-val">40–80<span>/mo</span></div>
+        <div class="kpi-key">Target Leads</div>
+        <div class="kpi-note">Ramp up over 90 days</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-val">CAD <span>$10–30</span></div>
+        <div class="kpi-key">Target CPL (Meta)</div>
+        <div class="kpi-note">Residential campaigns</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-val">≥ 1.2<span>%</span></div>
+        <div class="kpi-key">Min. CTR Target</div>
+        <div class="kpi-note">Improving month-on-month</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-val">Weekly<span> cadence</span></div>
+        <div class="kpi-key">Monitoring Frequency</div>
+        <div class="kpi-note">Daily budget pacing checks</div>
+      </div>
+    </div>
+
+    <p style="font-size:0.75rem;color:var(--muted);margin-top:12px">* KPI targets based on comparable GTA real estate campaigns. Assumes CAD $1,500–4,000/month ad spend (client-direct to platforms). Full KPI framework, audience strategy, and optimisation playbook shared upon engagement.</p>
+  </div>
+</section>
+
+<!-- ═══════════════ 06 — PRICING ═══════════════ -->
+<section>
+  <div class="container">
+    <div class="s-head">
+      <div class="s-num">06</div>
+      <div class="s-head__text">
+        <span class="label">Investment</span>
+        <h2>Transparent Pricing,<br><em>No Hidden Fees</em></h2>
+        <p>Agency management fee only. Ad spend is paid directly by you to Meta/TikTok — fully under your control. Choose the tier that matches your current ad spend and growth ambitions.</p>
+      </div>
+    </div>
+
+    <div class="price-block">
+
+      <!-- Essential -->
+      <div class="pc">
+        <span class="pc__tier">Tier 01</span>
+        <div class="pc__name">Essential</div>
+        <div class="pc__price"><sup>CAD </sup>500<sub>/mo</sub></div>
+        <p class="pc__adspend">Recommended ad spend: CAD $1,000–1,800/mo</p>
+        <ul class="pc__list">
+          <li>Meta (Facebook + Instagram) campaigns</li>
+          <li>Residential inventory only</li>
+          <li>4 ad creatives per month</li>
+          <li>Meta Lead Forms</li>
+          <li>Monthly performance report</li>
+          <li>Email support</li>
+          <li class="na">TikTok Ads</li>
+          <li class="na">Commercial campaign track</li>
+          <li class="na">Landing pages</li>
+          <li class="na">Bi-weekly strategy calls</li>
+        </ul>
+      </div>
+
+      <!-- Full Stack (featured) -->
+      <div class="pc pc--featured">
+        <span class="pc__tier">Tier 02</span>
+        <div class="pc__name" style="color:white">Full Stack</div>
+        <div class="pc__price"><sup>CAD </sup>800<sub>/mo</sub></div>
+        <p class="pc__adspend">Recommended ad spend: CAD $2,000–3,500/mo</p>
+        <ul class="pc__list">
+          <li>Meta + TikTok campaigns</li>
+          <li>Residential + Commercial tracks</li>
+          <li>6 ad creatives per month</li>
+          <li>Meta Lead Forms + TikTok Lead Ads</li>
+          <li>Landing page integration (if ready)</li>
+          <li>Retargeting audiences setup</li>
+          <li>Bi-weekly performance reports</li>
+          <li>WhatsApp + email support</li>
+          <li>Monthly strategy call (30 min)</li>
+          <li class="na">Priority support</li>
+        </ul>
+      </div>
+
+      <!-- Dominance -->
+      <div class="pc">
+        <span class="pc__tier">Tier 03</span>
+        <div class="pc__name">Dominance</div>
+        <div class="pc__price"><sup>CAD </sup>1,400<sub>/mo</sub></div>
+        <p class="pc__adspend">Recommended ad spend: CAD $4,000–7,000/mo</p>
+        <ul class="pc__list">
+          <li>Everything in Full Stack</li>
+          <li>10+ ad creatives per month</li>
+          <li>Video ad script + production brief</li>
+          <li>Full funnel: Awareness → Retarget → Convert</li>
+          <li>Landing pages included (up to 2)</li>
+          <li>Weekly strategy calls</li>
+          <li>Competitor monitoring + alerts</li>
+          <li>Lead magnet creation</li>
+          <li>Priority 24-hour support</li>
+          <li>Dedicated account manager</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="setup-bar">
+      <div class="setup-cell">
+        <div class="sv">CAD $300</div>
+        <div class="sk">One-Time Setup Fee</div>
+      </div>
+      <div class="setup-cell">
+        <div class="sv">90 Days</div>
+        <div class="sk">Minimum Commitment</div>
+      </div>
+      <div class="setup-cell">
+        <div class="sv">7 Days</div>
+        <div class="sk">Proposal Validity</div>
+      </div>
+    </div>
+
+    <p style="font-size:0.78rem;color:var(--muted);margin-top:16px;padding:12px 16px;background:var(--paper-2);border-left:2px solid var(--border-strong)">
+      <strong style="color:var(--navy)">Setup fee waived</strong> if contract is signed within 3 days of proposal date. Ad spend is paid directly to Meta/TikTok — it does not pass through Metageeks. Management fee is due on the 1st of each month in advance.
+    </p>
+  </div>
+</section>
+
+<!-- ═══════════════ 07 — TERMS ═══════════════ -->
+<section>
+  <div class="container">
+    <div class="s-head">
+      <div class="s-num">07</div>
+      <div class="s-head__text">
+        <span class="label">Terms &amp; Conditions</span>
+        <h2>Clear Terms,<br><em>No Surprises</em></h2>
+      </div>
+    </div>
+
+    <div class="card" style="padding:8px 28px">
+      <div class="tc-item">
+        <div class="tc-num">01</div>
+        <div class="tc-text">
+          <strong>Engagement Period</strong>
+          <p>Minimum engagement is 90 days from campaign go-live. After 90 days, the agreement continues month-to-month and may be terminated by either party with 30 days written notice.</p>
+        </div>
+      </div>
+      <div class="tc-item">
+        <div class="tc-num">02</div>
+        <div class="tc-text">
+          <strong>Payment Terms</strong>
+          <p>Management fees are due on the 1st of each month in advance via e-transfer. A 1.5% late fee applies after 7 days. Ad spend is paid directly by the client to Meta/TikTok and is not invoiced through Metageeks.</p>
+        </div>
+      </div>
+      <div class="tc-item">
+        <div class="tc-num">03</div>
+        <div class="tc-text">
+          <strong>Account Ownership</strong>
+          <p>All ad accounts, pixels, audiences, and data remain the client's property. Metageeks receives collaborator/admin access only. All access is revoked within 48 hours of contract end.</p>
+        </div>
+      </div>
+      <div class="tc-item">
+        <div class="tc-num">04</div>
+        <div class="tc-text">
+          <strong>Creative Ownership</strong>
+          <p>All ad creatives and copy produced become the client's property upon full payment. Metageeks may reference anonymised performance results in portfolio materials.</p>
+        </div>
+      </div>
+      <div class="tc-item">
+        <div class="tc-num">05</div>
+        <div class="tc-text">
+          <strong>Client Responsibilities</strong>
+          <p>Client agrees to: provide account access within 24 hours of request; approve creative within 48 hours; supply listing assets (photos/video) within 3 business days; follow up with leads within 24 hours. Lead conversion rate is outside agency scope.</p>
+        </div>
+      </div>
+      <div class="tc-item">
+        <div class="tc-num">06</div>
+        <div class="tc-text">
+          <strong>Performance Disclaimer</strong>
+          <p>KPI targets are projections based on industry benchmarks. Results are influenced by ad spend level, market conditions, creative quality, and client follow-up speed. The agency guarantees professional execution and continuous optimisation — not specific conversion outcomes.</p>
+        </div>
+      </div>
+      <div class="tc-item">
+        <div class="tc-num">07</div>
+        <div class="tc-text">
+          <strong>Early Termination</strong>
+          <p>Termination within the 90-day minimum period requires payment of the remaining monthly fees for the full term. Termination requests must be submitted in writing by email.</p>
+        </div>
+      </div>
+      <div class="tc-item">
+        <div class="tc-num">08</div>
+        <div class="tc-text">
+          <strong>Confidentiality</strong>
+          <p>Both parties agree to keep all campaign strategies, audience data, performance results, and business information strictly confidential. No disclosure to third parties without written consent.</p>
+        </div>
+      </div>
+      <div class="tc-item">
+        <div class="tc-num">09</div>
+        <div class="tc-text">
+          <strong>Scope Changes</strong>
+          <p>Services outside the agreed package (additional platforms, extra creative, development work) will be quoted separately before execution. No out-of-scope work begins without written approval.</p>
+        </div>
+      </div>
+      <div class="tc-item">
+        <div class="tc-num">10</div>
+        <div class="tc-text">
+          <strong>Governing Law</strong>
+          <p>This agreement is governed by the laws of Ontario, Canada. Disputes will be resolved first through good-faith negotiation, then binding arbitration if required.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ 08 — SIGN-OFF ═══════════════ -->
+<section style="border-bottom:none">
+  <div class="container">
+    <div class="s-head">
+      <div class="s-num">08</div>
+      <div class="s-head__text">
+        <span class="label">Agreement</span>
+        <h2>Ready to<br><em>Go Live</em></h2>
+        <p>This proposal is valid for <strong>7 days</strong> from issue date. Setup fee of CAD $300 is waived if signed within 3 days.</p>
+      </div>
+    </div>
+
+    <div class="sig-grid">
+      <div class="sig-col">
+        <span class="label">Agency</span>
+        <p style="font-family:'Gilda Display',serif;font-size:1.2rem;color:var(--navy)">Metageeks Technologies Pvt. Ltd.</p>
+        <p style="font-size:0.8rem;color:var(--muted);margin-top:4px">Performance Marketing Division</p>
+        <div class="sig-line-el"></div>
+        <p class="sig-by">Authorized Signatory</p>
+        <p class="sig-by" style="margin-top:4px">Date: ___________________________</p>
+      </div>
+      <div class="sig-divider-v"></div>
+      <div class="sig-col">
+        <span class="label">Client</span>
+        <p style="font-family:'Gilda Display',serif;font-size:1.2rem;color:var(--navy)">Adil Siddiqui</p>
+        <p style="font-size:0.8rem;color:var(--muted);margin-top:4px">Save Max Real Estate Inc. · Brampton, Ontario</p>
+        <div class="sig-line-el"></div>
+        <p class="sig-by">Client Signature</p>
+        <p class="sig-by" style="margin-top:4px">Date: ___________________________</p>
+      </div>
+    </div>
+
+    <div class="cta-bar">
+      <div>
+        <h3>Questions? Let's talk.</h3>
+        <p>Detailed strategy, audience playbook &amp; creative direction shared after sign-off.</p>
+      </div>
+      <div class="cta-contact">
+        <div class="email">Prepared by</div>
+        <div class="name">Pankaj · Metageeks</div>
+        <div class="email" style="margin-top:4px">metageeks.in</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fm">Metageeks Technologies Pvt. Ltd.</div>
+  <div class="fl">Proposal · Adil Siddiqui Real Estate · Brampton, ON · May 2026 · Valid 7 Days · Confidential</div>
+</footer>
+
+</body>
+</html>
